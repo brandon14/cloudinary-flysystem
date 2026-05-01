@@ -66,12 +66,12 @@ if (isset($composerJson['license'])) {
         : $composerJson['license'];
 }
 
-$license = "### {$name}\n{$description}\nHomepage: {$homePage}\nLicenses Used: {$sourceLicense}\n\n".rtrim($license);
+$license = "### {$name}\n{$description}\nHomepage: {$homePage}\nLicenses Used: {$sourceLicense}\n\n".mb_rtrim($license);
 
 $licenses = file_get_contents(__DIR__.'/../licenses.md');
 
 if ($licenses) {
-    $licenses = trim(
+    $licenses = mb_trim(
         preg_replace('/#\sProject\sLicenses.*##\sDependencies/sm', '', $licenses)
     );
 }
