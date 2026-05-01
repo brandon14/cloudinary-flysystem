@@ -39,7 +39,7 @@
     "require": {
         "php": "^7.2.5 || ^8.0",
         "ext-json": "*",
-        "cloudinary/cloudinary_php": "^2.0.0",
+        "cloudinary/cloudinary_php": "^2.0.0 || ^3.0.0",
         "league/flysystem": "^2.0.0 || ^3.0.0",
         "myclabs/php-enum": "^1.7",
         "psr/log": "^1.0.0 || ^2.0.0 || ^3.0.0"

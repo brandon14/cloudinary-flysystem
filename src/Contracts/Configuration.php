@@ -104,7 +104,7 @@ final class Configuration implements Stringable, JsonSerializable, Serializable
     public function __construct(
         string $prefix = '',
         ?string $uploadPreset = null,
-        array $extraMetadataFields = []
+        array $extraMetadataFields = [],
     ) {
         $this->setPrefix($prefix)
             ->setUploadPreset($uploadPreset)
