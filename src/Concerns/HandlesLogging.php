@@ -256,7 +256,7 @@ trait HandlesLogging
     private function log(
         string $message,
         string $level = LogLevel::ERROR,
-        array $context = []
+        array $context = [],
     ): void {
         // Exit if no logger or logging is disabled.
         if (! $this->logging || $this->logger === null) {
