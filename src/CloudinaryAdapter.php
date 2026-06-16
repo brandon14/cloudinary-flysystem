@@ -36,14 +36,14 @@ namespace Brandon14\CloudinaryFlysystem;
 
 use Throwable;
 
-use function trim;
 use function count;
-use function ltrim;
-use function rtrim;
 use function implode;
+use function mb_trim;
 use function tmpfile;
 use function in_array;
 use function is_array;
+use function mb_ltrim;
+use function mb_rtrim;
 use function pathinfo;
 use function get_class;
 use function is_string;
@@ -190,7 +190,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
         ?MimeTypeDetector $mimeTypeDetector = null,
         ?MimeTypeConverter $mimeTypeConverter = null,
         ?LoggerInterface $logger = null,
-        bool $logging = false
+        bool $logging = false,
     ) {
         $this->setClient($client)
             ->setConfiguration($configuration)
@@ -1006,7 +1006,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
         try {
             // We only want to get the files here, as we can delete the base directory, and it will delete all nested
             // folders and this will cut down on API calls.
-            $resources = $this->getAllFiles(rtrim($publicId, '/'), true);
+            $resources = $this->getAllFiles(mb_rtrim($publicId, '/'), true);
         } catch (Throwable $exception) {
             $this->critical("Failed to get resources for [{$path}] with message [{$exception->getMessage()}].", [
                 'exception' => $exception,
@@ -1264,7 +1264,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
             'path' => $path,
         ]);
 
-        $path = rtrim($this->normalizePath($path, true), '/');
+        $path = mb_rtrim($this->normalizePath($path, true), '/');
 
         // Yield out all folders.
         foreach ($this->getAllFolders($path, $deep) as $folder) {
@@ -1788,7 +1788,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
         string $path,
         string $publicId,
         string $resourceType,
-        UploadTypes $uploadType
+        UploadTypes $uploadType,
     ): bool {
         // Attempt to delete the resource.
         try {
@@ -2005,7 +2005,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
         string $path,
         array $chunkedPublicIds,
         string $resourceType,
-        UploadTypes $uploadType
+        UploadTypes $uploadType,
     ): ?array {
         try {
             // Try to delete using the 'upload' type first.
@@ -2300,7 +2300,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
             if (! $deep) {
                 // Remove the normalized path from the resource public ID, so we can check if the item is nested in a
                 // folder.
-                $resourcePath = ltrim(str_replace($path, '', $resource['public_id']), '/');
+                $resourcePath = mb_ltrim(str_replace($path, '', $resource['public_id']), '/');
 
                 if (mb_strpos($resourcePath, '/') !== false) {
                     $this->debug(
@@ -2497,7 +2497,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
         $path = $this->getPrefixer()->stripPrefix($path);
 
         if (mb_substr($path, -1) === '/') {
-            $path = rtrim($path, '/');
+            $path = mb_rtrim($path, '/');
         }
 
         // Cloudinary only provides the path for folders, so we cannot get any additional attributes.
@@ -2561,7 +2561,7 @@ final class CloudinaryAdapter implements CloudinaryAdapterInterface
         );
 
         // Replace \'s with /'s and trim any beginning or ending /'s.
-        $path = trim(
+        $path = mb_trim(
             str_replace('\\', '/', $this->getPrefixer()->prefixPath($path)),
             '\\/'
         );
